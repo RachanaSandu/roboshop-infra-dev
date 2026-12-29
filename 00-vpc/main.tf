@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "git::https://github.com/RachanaSandu/terraform-aws-vpc.git?ref=main"   #it will comes from Github
+  source                = "git::https://github.com/RachanaSandu/terraform-aws-vpc.git?ref=main" #it will comes from Github
   project               = var.project
   environment           = var.environment
   public_subnet_cidrs   = var.public_subnet_cidrs

@@ -6,7 +6,7 @@ variable "environment" {
   default = "dev"
 }
 variable "zone_id" {
-  default = "Z0011392318EM9G620EQB" 
+  default = "Z0011392318EM9G620EQB"
 }
 
 variable "zone_name" {
