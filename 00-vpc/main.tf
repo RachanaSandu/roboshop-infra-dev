@@ -1,9 +1,5 @@
 module "vpc" {
-  #source             = "../terraform-aws-vpc"     #it will comes from Local
-  source = "git::https://github.com/RachanaSandu/terraform-aws-vpc.git?ref=main" #it will comes from Github
-  /*  project            = "roboshop"
-  environment        = "dev"
-  public_subnet_cidr = ["10.0.1.0/24", "10.0.2.0/24"] */
+  source = "git::https://github.com/RachanaSandu/terraform-aws-vpc.git?ref=main"   #it will comes from Github
   project               = var.project
   environment           = var.environment
   public_subnet_cidrs   = var.public_subnet_cidrs
@@ -13,3 +9,10 @@ module "vpc" {
   is_peering_required = true
 }
 
+/* output "vpc_id" {
+  value = module.vpc.vpc_id
+} */
+
+/* output "vpc_ids" {
+  value = module.vpc.public_subnet_ids
+} */
