@@ -86,6 +86,17 @@ module "rabbitmq" {
   vpc_id = local.vpc_id 
 }
 
+module "catalogue" {   # Security group for Catalogue
+ # source             = "../../terraform-aws-securitygroup"     #it will comes from Local
+ source = "git::https://github.com/RachanaSandu/terraform-aws-securitygroup.git?ref=main" #it will comes from Github
+
+  project               = var.project
+  environment           = var.environment
+  sg_name = "catalogue"        # you can also use variables here.
+  sg_description = "for catalogue"
+  vpc_id = local.vpc_id 
+}
+
 resource "aws_security_group_rule" "bastion_laptop" {
   type = "ingress"
   from_port = 22
@@ -191,4 +202,50 @@ resource "aws_security_group_rule" "rabbitmq_vpn_ssh" {
   protocol = "tcp"
   source_security_group_id = module.rabbitmq.sg_id
   security_group_id = module.backend_alb.sg_id
+}
+
+
+resource "aws_security_group_rule" "catalogue_backend_alb" {
+  type = "ingress"
+  from_port = 8080
+  to_port = 8080
+  protocol = "tcp"
+  source_security_group_id = module.backend_alb.sg_id
+  security_group_id = module.catalogue.sg_id
+}
+
+resource "aws_security_group_rule" "catalogue_vpn_ssh" {
+  type = "ingress"
+  from_port = 22
+  to_port = 22
+  protocol = "tcp"
+  source_security_group_id = module.vpn.sg_id
+  security_group_id = module.catalogue.sg_id
+}
+
+resource "aws_security_group_rule" "catalogue_vpn_http" {
+  type = "ingress"
+  from_port = 8080
+  to_port = 8080
+  protocol = "tcp"
+  source_security_group_id = module.vpn.sg_id
+  security_group_id = module.catalogue.sg_id
+}
+
+resource "aws_security_group_rule" "catalogue_bastion" {
+  type = "ingress"
+  from_port = 22
+  to_port = 22
+  protocol = "tcp"
+  source_security_group_id = module.bastion.sg_id
+  security_group_id = module.catalogue.sg_id
+}
+
+resource "aws_security_group_rule" "mongodb_catalogue" {
+  type = "ingress"
+  from_port = 27017
+  to_port = 27017
+  protocol = "tcp"
+  source_security_group_id = module.catalogue.sg_id
+  security_group_id = module.mongodb.sg_id
 }

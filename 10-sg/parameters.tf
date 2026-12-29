@@ -45,3 +45,9 @@ resource "aws_ssm_parameter" "rabbitmq_sg_id" {
     type = "string"
     value = module.rabbitmq.sg_id
 }
+
+resource "aws_ssm_parameter" "catalogue_sg_id" {
+    name = "/${var.project}/${var.environment}/catalogue_sg_id"
+    type = "string"
+    value = module.catalogue.sg_id
+}

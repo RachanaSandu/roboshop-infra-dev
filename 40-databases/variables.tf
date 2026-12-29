@@ -5,6 +5,14 @@ variable "project" {
 variable "environment" {
   default = "dev"
 }
+variable "zone_id" {
+  default = "Z0011392318EM9G620EQB" 
+}
+
+variable "zone_name" {
+  default = "rachanadev.online"
+}
+
 
 variable "frontend_sg_name" {
   default = "frontend"
